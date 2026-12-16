@@ -7,6 +7,9 @@ const PORT = process.env.PORT || 3000;
 // Middleware to read JSON data
 app.use(express.json());
 
+// Serve frontend files from public folder
+app.use(express.static("public"));
+
 // Temporary appointment storage
 let appointments = [];
 
@@ -31,9 +34,7 @@ const doctors = [
 
 // Welcome route
 app.get("/", (req, res) => {
-    res.status(200).json({
-        message: "Doctor Appointment Booking API is running"
-    });
+    res.sendFile(__dirname + "/public/index.html");
 });
 
 // Get all doctors
@@ -49,7 +50,7 @@ app.get("/appointments", (req, res) => {
 // Book an appointment
 app.post("/appointments", (req, res) => {
 
-   const { patientName, phone, doctorId, slot } = req.body || {};
+    const { patientName, phone, doctorId, slot } = req.body || {};
 
     // Validate required fields
     if (
